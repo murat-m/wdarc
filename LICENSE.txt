@@ -1,4 +1,4 @@
-wdarc 1.0 - Freeware License
+wdarc 1.1 - Freeware License
 ============================
 
 Copyright (C) 2026 Murat M. All rights reserved.
@@ -6,8 +6,9 @@ Copyright (C) 2026 Murat M. All rights reserved.
 By using, copying or distributing wdarc you accept the terms below.
 
 1. The Software
-   "The Software" means wdarc.exe and the documentation files distributed
-   with it. Third-party components are covered by section 5.
+   "The Software" means the wdarc program (wdarc.exe for Windows, wdarc
+   for Linux) and the documentation files distributed with it.
+   Third-party components are covered by section 5.
 
 2. Use
    You may use the Software free of charge, for private and commercial
@@ -16,9 +17,9 @@ By using, copying or distributing wdarc you accept the terms below.
 
 3. Distribution
    You may copy and redistribute the Software free of charge, provided that
-   the package is complete and unmodified, including this file, NOTICES.txt
-   and COPYING.MinGW-w64-runtime.txt. You may not sell the Software or
-   charge a fee for it.
+   the package for the given system is complete and unmodified, including
+   this file, NOTICES.txt and the COPYING file of the runtime library. You
+   may not sell the Software or charge a fee for it.
 
 4. Restrictions
    You may not modify, decompile, disassemble or reverse engineer the

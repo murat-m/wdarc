@@ -1,4 +1,4 @@
-# wdarc 1.0 vs. 7-Zip
+# wdarc 1.1 vs. 7-Zip
 
 Archive sizes in bytes; the percentage of the original size is in parentheses. "cx vs. best 7-Zip" shows how much
 smaller (-) or larger (+) the `wdarc cx` archive is than the better of the two 7-Zip archives.

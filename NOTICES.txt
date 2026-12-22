@@ -1,4 +1,4 @@
-wdarc 1.0 - third-party components and data
+wdarc 1.1 - third-party components and data
 ===========================================
 
 1. PPMd, variant H (compression code)
@@ -6,7 +6,7 @@ wdarc 1.0 - third-party components and data
    Authors: Igor Pavlov; based on PPMd var.H by Dmitry Shkarin.
    License: public domain.
 
-2. Built-in word lists (dictionaries of 21 languages inside wdarc.exe) and
+2. Built-in word lists (dictionaries of 21 languages inside the program) and
    the character order in the Chinese, Japanese and Korean recoding tables
    Source: FrequencyWords by Hermit Dave (2018 lists),
    https://github.com/hermitdave/FrequencyWords
@@ -20,9 +20,12 @@ wdarc 1.0 - third-party components and data
    ordered by frequency, the rest alphabetically; the lists are stored in compressed
    form. For Chinese, Japanese and Korean only the order of characters by
    frequency was taken.
-   The adapted word lists inside wdarc.exe are available under the same
+   The adapted word lists inside the program are available under the same
    license, CC BY-SA 4.0.
    No endorsement by the authors of FrequencyWords is implied.
 
-3. MinGW-w64 runtime (parts linked into wdarc.exe)
-   Copyright notices and licenses: see COPYING.MinGW-w64-runtime.txt.
+3. Runtime library (parts linked into the program)
+   Windows, wdarc.exe: MinGW-w64 runtime. Copyright notices and licenses:
+   see COPYING.MinGW-w64-runtime.txt.
+   Linux, wdarc: musl C library 1.2.2, https://musl.libc.org/ (MIT license
+   and similar permissive licenses): see COPYING.musl.txt.

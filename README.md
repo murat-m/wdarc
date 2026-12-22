@@ -1,6 +1,6 @@
-# wdarc 1.0 - word dictionary archiver
+# wdarc 1.1 - word dictionary archiver
 
-wdarc is a free command-line archiver for 64-bit Windows. It knows the words of 21 languages: instead of
+wdarc is a free command-line archiver for 64-bit Windows and Linux. It knows the words of 21 languages: instead of
 letters it stores the number of a word in a built-in dictionary (1 to 3 bytes per word) and then compresses
 the result once more. Documents, photos, programs and other binary files are handled by models of their own.
 
@@ -8,13 +8,20 @@ Copyright (C) 2026 Murat M. Freeware, free for private and commercial use: see [
 
 ## Download
 
-**[Download wdarc 1.0 for 64-bit Windows](https://github.com/murat-m/wdarc/releases/latest)** (zip, 17 MB)
+| system | file |
+|---|---|
+| Windows, 64-bit | [wdarc-1.1-windows-x64.zip](https://github.com/murat-m/wdarc/releases/download/v1.1/wdarc-1.1-windows-x64.zip) (17 MB) |
+| Linux, x86-64 | [wdarc-1.1-linux-x64.tar.gz](https://github.com/murat-m/wdarc/releases/download/v1.1/wdarc-1.1-linux-x64.tar.gz) (17 MB) |
 
-No installation is needed: unpack the zip and run `wdarc.exe` from Command Prompt or PowerShell.
+No installation is needed: wdarc is a single file.
 
-The program is not digitally signed, so Windows may show "Windows protected your PC" when you start it for the
-first time. Compare the SHA-256 checksum of the zip with the one on the release page, then choose *More info*,
-*Run anyway*.
+- Windows: unpack the zip and run `wdarc.exe` from Command Prompt or PowerShell. The program is not digitally
+  signed, so Windows may show "Windows protected your PC" when you start it for the first time. Compare the SHA-256
+  checksum of the zip with the one on the release page, then choose *More info*, *Run anyway*.
+- Linux: `tar -xzf wdarc-1.1-linux-x64.tar.gz`, then run `./wdarc` in the unpacked folder, or copy the file to a
+  folder on your `PATH`, for example `sudo cp wdarc /usr/local/bin/`. The program needs no libraries.
+
+Both versions create the same archives, and each unpacks the archives of the other.
 
 wdarc is freeware, not open source: this repository contains the documentation, and the program is on the
 [releases page](https://github.com/murat-m/wdarc/releases).
@@ -38,11 +45,17 @@ Examples:
     wdarc l  documents.wda
     wdarc d  documents.wda D:\Restored
 
+On Linux the commands are the same, with Linux paths: `./wdarc c ~/Documents documents.wda`.
+
 Good to know:
 
 - **Existing files are overwritten without asking**, both when compressing and when decompressing.
 - An archive of a single file does not store the file name; you give the name when decompressing.
-- A folder archive stores paths, empty folders and modification times, but not file attributes or permissions.
+- A folder archive stores paths, empty folders and modification times, but not file attributes, owners or
+  permissions. The one exception: on Linux the right to run a file (`chmod +x`) is kept.
+- Symbolic links and special files are skipped with a warning.
+- Linux allows file names that Windows does not (with `:` or `?`, for example). wdarc for Linux warns about them:
+  a folder archive with such names can be unpacked only on Linux.
 - The archive extension can be anything; `.wda` is used here as an example.
 - Every archive contains a checksum (CRC32), which is verified when decompressing.
 
@@ -100,6 +113,9 @@ Measured on the author's computer (Intel Core i9-13980HX, Windows 11):
 | PDF, 0.9 MB | `c` | 0.5 MB/s | 0.7 MB/s |
 | program (exe), 1.3 MB | `c` | 1.1 MB/s | 1.2 MB/s |
 
+On the same computer the Linux version is up to about 20% slower in most tests. Only decompressing `cf` archives of
+text is much slower than on Windows: about 110 MB/s.
+
 On English text `c` is about twice as fast as 7-Zip PPMd. On documents, photos, programs and source code wdarc
 is several times slower than 7-Zip: the better compression costs time.
 
@@ -108,7 +124,8 @@ inputs need more.
 
 ## Limitations
 
-- 64-bit Windows only, on a processor with SSE4.2 (practically every PC made since about 2012). Tested on Windows 11.
+- 64-bit Windows and Linux (x86-64) only, on a processor with SSE4.2 (practically every PC made since about 2012).
+  Tested on Windows 11 and on Ubuntu 22.04 under WSL2.
 - A file is processed in memory as a whole.
 - Files cannot be added to or removed from an existing archive, and a single file cannot be extracted from a
   folder archive: an archive is created and unpacked as a whole.
@@ -121,15 +138,16 @@ inputs need more.
 An archive starts with `WD`, the format version (`1`) and a letter for the mode. The built-in dictionaries are
 part of the format, so they will not change within format version 1. An archive made with a newer format version
 is not unpacked; wdarc reports that a newer version is needed. Archives made by mzip, the name of this program
-before version 1.0, can still be unpacked.
+before version 1.0, can still be unpacked. Versions 1.0 and 1.1 use the same format.
 
-## Files in the zip
+## Files in the packages
 
 | file | content |
 |---|---|
-| wdarc.exe | the program |
+| wdarc.exe or wdarc | the program for Windows or Linux |
 | README.md | this file |
 | LICENSE.txt | freeware license |
 | COMPARE.md | comparison with 7-Zip, file by file |
 | NOTICES.txt | third-party components: PPMd, word lists, runtime library |
-| COPYING.MinGW-w64-runtime.txt | licenses of the runtime library |
+| COPYING.MinGW-w64-runtime.txt | licenses of the runtime library, Windows package |
+| COPYING.musl.txt | licenses of the runtime library, Linux package |
