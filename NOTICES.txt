@@ -1,0 +1,28 @@
+wdarc 1.0 - third-party components and data
+===========================================
+
+1. PPMd, variant H (compression code)
+   Taken from the 7-Zip source code, https://www.7-zip.org/
+   Authors: Igor Pavlov; based on PPMd var.H by Dmitry Shkarin.
+   License: public domain.
+
+2. Built-in word lists (dictionaries of 21 languages inside wdarc.exe) and
+   the character order in the Chinese, Japanese and Korean recoding tables
+   Source: FrequencyWords by Hermit Dave (2018 lists),
+   https://github.com/hermitdave/FrequencyWords
+   The lists were generated from the OpenSubtitles 2018 corpus (OPUS).
+   License: Creative Commons Attribution-ShareAlike 4.0 International
+   (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+   Changes made: only entries that wdarc treats as a single word were kept
+   (converted to lower case, trailing apostrophes removed) and the word
+   counts were dropped; the lists were shortened; the most frequent words
+   (up to 24,656 per language; 155,728 for English, German and Russian) are
+   ordered by frequency, the rest alphabetically; the lists are stored in compressed
+   form. For Chinese, Japanese and Korean only the order of characters by
+   frequency was taken.
+   The adapted word lists inside wdarc.exe are available under the same
+   license, CC BY-SA 4.0.
+   No endorsement by the authors of FrequencyWords is implied.
+
+3. MinGW-w64 runtime (parts linked into wdarc.exe)
+   Copyright notices and licenses: see COPYING.MinGW-w64-runtime.txt.

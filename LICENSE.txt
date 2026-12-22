@@ -1,0 +1,46 @@
+wdarc 1.0 - Freeware License
+============================
+
+Copyright (C) 2026 Murat M. All rights reserved.
+
+By using, copying or distributing wdarc you accept the terms below.
+
+1. The Software
+   "The Software" means wdarc.exe and the documentation files distributed
+   with it. Third-party components are covered by section 5.
+
+2. Use
+   You may use the Software free of charge, for private and commercial
+   purposes, on any number of computers. The archives you create and the
+   files in them are yours; this license places no restrictions on them.
+
+3. Distribution
+   You may copy and redistribute the Software free of charge, provided that
+   the package is complete and unmodified, including this file, NOTICES.txt
+   and COPYING.MinGW-w64-runtime.txt. You may not sell the Software or
+   charge a fee for it.
+
+4. Restrictions
+   You may not modify, decompile, disassemble or reverse engineer the
+   Software, or remove its copyright notices. This section does not apply
+   where the law gives you such a right regardless of this license, and it
+   does not apply to the third-party components described in section 5.
+
+5. Third-party components
+   The Software contains components that are not owned by the author and
+   stay under their own terms, listed in NOTICES.txt. In particular, the
+   built-in word lists are licensed under the Creative Commons
+   Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0). Nothing
+   in this license limits the rights that license gives you, including the
+   right to extract, share and adapt the word lists.
+
+6. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+7. Limitation of liability
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT LIABLE FOR ANY
+   DAMAGES ARISING FROM THE USE OF THE SOFTWARE OR THE INABILITY TO USE IT,
+   INCLUDING LOSS OR CORRUPTION OF DATA. Keep a backup copy of important
+   files.
